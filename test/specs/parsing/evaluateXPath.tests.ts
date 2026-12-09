@@ -548,4 +548,27 @@ describe('evaluateXPath', () => {
 			);
 		});
 	});
+
+	describe('context item', () => {
+		it('treats 1 as a valid context item', () =>
+			chai.assert.equal(evaluateXPath('. + 1', 1), 2));
+
+		it('treats 0 as a valid context item', () =>
+			chai.assert.equal(evaluateXPath('. + 1', 0), 1));
+
+		it('treats true as a valid context item', () =>
+			chai.assert.equal(evaluateXPath('. => not()', true), false));
+		it('treats false as a valid context item', () =>
+			chai.assert.equal(evaluateXPath('. => not()', false), true));
+
+		it("treats 'bla' as a valid context item", () =>
+			chai.assert.equal(evaluateXPath('string-length(.)', 'bla'), 3));
+		it("treats '' as a valid context item", () =>
+			chai.assert.equal(evaluateXPath('string-length(.)', ''), 0));
+
+		it('treats null and undefined as an absent context item', () => {
+			chai.assert.throws(() => evaluateXPath('.', null), 'XPDY0002');
+			chai.assert.throws(() => evaluateXPath('.', undefined), 'XPDY0002');
+		});
+	});
 });

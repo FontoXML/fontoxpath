@@ -130,9 +130,12 @@ export default function buildEvaluationContext(
 		functionNameResolver,
 	);
 
-	const contextSequence = contextItem
-		? adaptJavaScriptValueToSequence(wrappedDomFacade, contextItem)
-		: sequenceFactory.empty();
+	// Check for absent context items: undefined or null are both empty sequence. 0 / false / '' are
+	// their XPath equivalents
+	const contextSequence =
+		contextItem === undefined || contextItem === null
+			? sequenceFactory.empty()
+			: adaptJavaScriptValueToSequence(wrappedDomFacade, contextItem);
 
 	const nodesFactory: INodesFactory =
 		!internalOptions.nodesFactory && compilationOptions.allowXQuery
