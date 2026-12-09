@@ -1047,12 +1047,8 @@ map-merge-012,Error: No selector counterpart for: typedMapTest.
 map-merge-013,Error: No selector counterpart for: typedMapTest.
 map-merge-024-hof,Error: No selector counterpart for: typedMapTest.
 map-merge-024,Error: No selector counterpart for: typedMapTest.
-map-contains-014,Error: FOCA0002: Can not cast NaN to xs:decimal
-map-contains-015,Error: FOCA0002: Can not cast NaN to xs:decimal
 map-contains-017,AssertionError: Expected XPath map:contains(map{1:"Sunday",2:"Monday",3:"Tuesday",xs:duration('P1Y'):"Wednesday",5:"Thursday",6:"Friday",7:"Saturday"}, xs:yearMonthDuration('P12M')) to resolve to true: expected false to be true
 map-contains-018,AssertionError: Expected XPath map:contains(map{1:"Sunday",2:"Monday",3:"Tuesday",function-name(abs#1):"Wednesday",5:"Thursday",6:"Friday",7:"Saturday"}, xs:QName('fn:abs')) to resolve to true: expected false to be true
-map-get-014,Error: FOCA0002: Can not cast NaN to xs:decimal
-map-get-015,Error: FOCA0002: Can not cast NaN to xs:decimal
 map-get-017,AssertionError: map:get(map{1:"Sunday",2:"Monday",3:"Tuesday",xs:duration('P1Y'):"Wednesday",5:"Thursday",6:"Friday",7:"Saturday"}, xs:yearMonthDuration('P12M')): expected '' to equal 'Wednesday'
 map-get-018,AssertionError: map:get(map{1:"Sunday",2:"Monday",3:"Tuesday",function-name(abs#1):"Wednesday",5:"Thursday",6:"Friday",7:"Saturday"}, xs:QName('fn:abs')): expected '' to equal 'Wednesday'
 map-get-023,Error: XPST0017: Function adjust-dateTime-to-timezone with arity of 2 not registered. No similar functions found.
