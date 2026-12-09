@@ -1,5 +1,6 @@
 import isSubtypeOf from '../dataTypes/isSubtypeOf';
 import Value, { ValueType } from '../dataTypes/Value';
+import { Decimal } from '../dataTypes/valueTypes/Decimal';
 
 export default function isSameMapKey(k1: Value, k2: Value): boolean {
 	const k1IsStringLike =
@@ -25,10 +26,17 @@ export default function isSameMapKey(k1: Value, k2: Value): boolean {
 		isSubtypeOf(k2.type, ValueType.XSDOUBLE) ||
 		isSubtypeOf(k2.type, ValueType.XSFLOAT);
 	if (k1IsNumeric && k2IsNumeric) {
-		if (isNaN(k1.value) && isNaN(k2.value)) {
-			return true;
+		const k1IsFinite = !(typeof k1.value === 'number' && !Number.isFinite(k1.value));
+		const k2IsFinite = !(typeof k2.value === 'number' && !Number.isFinite(k2.value));
+		if (!k1IsFinite || !k2IsFinite) {
+			// NaN, INF and -INF cannot be cast to xs:decimal. NaN equals NaN for map keys;
+			// infinities only equal the same infinity. A finite and non-finite never match.
+			if (k1IsFinite !== k2IsFinite) {
+				return false;
+			}
+			return (Number.isNaN(k1.value) && Number.isNaN(k2.value)) || k1.value === k2.value;
 		}
-		return k1.value === k2.value;
+		return Decimal.coerce(k1.value).equals(Decimal.coerce(k2.value));
 	}
 	// TODO: dateTime
 
